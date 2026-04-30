@@ -1,11 +1,10 @@
 # Fdb version 4
-["pdflatex"] 1777520083.49995 "/Users/alexandresepulvedadedietrich/Documents/School/Columbia/Spring_2026/Optimization/project_2/writups/report_template/report_project_2_grp_47.tex" "report_project_2_grp_47.pdf" "report_project_2_grp_47" 1777520085.402 0
+["pdflatex"] 1777520368.76283 "report_project_2_grp_47.tex" "report_project_2_grp_47.pdf" "report_project_2_grp_47" 1777520370.51485 0
   "../figures/eda_distance_distribution.pdf" 1777477331.99163 15952 b3190dcc73f4573e330ae19ec9fdcacf ""
   "../figures/eda_home_away_counts.pdf" 1777477332.13657 18132 17449f8b2ad1a5768ff5e0f36a570dab ""
   "../figures/ieor.png" 1777477392.99465 20800 3930b70ff4523dca8285619c31d16b6f ""
   "../figures/q4_original_vs_updated_comparison.pdf" 1777477342.22912 23294 51157d3db44698f6b4bd4a2eb0281be6 ""
   "../figures/q4_sensitivity_tradeoff.png" 1777477349.53856 74265 92d66fcdaa8093404085d8bd203130fd ""
-  "/Users/alexandresepulvedadedietrich/Documents/School/Columbia/Spring_2026/Optimization/project_2/writups/report_template/report_project_2_grp_47.tex" 1777511948.73789 27429 6bbee85190729ffe55a5302f22e8aa70 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc" 1558214095 7631 5169ff1acd97ff1c4ab83563c99f96f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-ts1.enc" 1455745497 9446 fe5580ca6042a44427f18d450942e7d0 ""
@@ -223,9 +222,9 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1759381925 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "report_project_2_grp_47.aux" 1777520085.24025 7611 ce653c24d3a1861ad42ce1ca6658fbb6 "pdflatex"
-  "report_project_2_grp_47.out" 1777520085.24144 2142 f5247d6f05d841b0f40b751f37f7253c "pdflatex"
-  "report_project_2_grp_47.tex" 1777511948.73789 27429 6bbee85190729ffe55a5302f22e8aa70 ""
+  "report_project_2_grp_47.aux" 1777520370.33308 7611 ce653c24d3a1861ad42ce1ca6658fbb6 "pdflatex"
+  "report_project_2_grp_47.out" 1777520370.33421 2142 f5247d6f05d841b0f40b751f37f7253c "pdflatex"
+  "report_project_2_grp_47.tex" 1777520358.56406 27563 466241e00edb738af641dba8426c95a9 ""
   (generated)
   "report_project_2_grp_47.aux"
   "report_project_2_grp_47.log"
