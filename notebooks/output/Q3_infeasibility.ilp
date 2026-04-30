@@ -1,0 +1,77 @@
+\ Model Q3_strict_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xdb403f48a9f32d86
+Minimize
+ 
+Subject To
+ away_Gol_d3: x_Atl_Gol_d3 + x_Bos_Gol_d3 + x_Bro_Gol_d3 + x_Chi_Gol_d3
+   + x_Cle_Gol_d3 + x_Dal_Gol_d3 + x_Den_Gol_d3 + x_Hou_Gol_d3
+   + x_Los_Gol_d3 + x_Mia_Gol_d3 + x_Mil_Gol_d3 + x_New_Gol_d3
+   + x_Phi_Gol_d3 + x_Pho_Gol_d3 + x_Tor_Gol_d3 = 1
+ away_Gol_d5: x_Atl_Gol_d5 + x_Bos_Gol_d5 + x_Bro_Gol_d5 + x_Chi_Gol_d5
+   + x_Cle_Gol_d5 + x_Dal_Gol_d5 + x_Den_Gol_d5 + x_Hou_Gol_d5
+   + x_Los_Gol_d5 + x_Mia_Gol_d5 + x_Mil_Gol_d5 + x_New_Gol_d5
+   + x_Phi_Gol_d5 + x_Pho_Gol_d5 + x_Tor_Gol_d5 = 1
+ home_Los_d3: x_Los_Atl_d3 + x_Los_Bos_d3 + x_Los_Bro_d3 + x_Los_Chi_d3
+   + x_Los_Cle_d3 + x_Los_Dal_d3 + x_Los_Den_d3 + x_Los_Gol_d3
+   + x_Los_Hou_d3 + x_Los_Mia_d3 + x_Los_Mil_d3 + x_Los_New_d3
+   + x_Los_Phi_d3 + x_Los_Pho_d3 + x_Los_Tor_d3 = 0
+ home_Los_d5: x_Los_Atl_d5 + x_Los_Bos_d5 + x_Los_Bro_d5 + x_Los_Chi_d5
+   + x_Los_Cle_d5 + x_Los_Dal_d5 + x_Los_Den_d5 + x_Los_Gol_d5
+   + x_Los_Hou_d5 + x_Los_Mia_d5 + x_Los_Mil_d5 + x_Los_New_d5
+   + x_Los_Phi_d5 + x_Los_Pho_d5 + x_Los_Tor_d5 = 0
+ nH_Den_Gol: x_Den_Gol_d0 + x_Den_Gol_d1 + x_Den_Gol_d2 + x_Den_Gol_d3
+   + x_Den_Gol_d4 + x_Den_Gol_d5 + x_Den_Gol_d6 + x_Den_Gol_d7
+   + x_Den_Gol_d8 + x_Den_Gol_d9 + x_Den_Gol_d10 + x_Den_Gol_d11
+   + x_Den_Gol_d12 + x_Den_Gol_d13 + x_Den_Gol_d14 + x_Den_Gol_d15 = 0
+ nA_Gol_Pho: x_Pho_Gol_d0 + x_Pho_Gol_d1 + x_Pho_Gol_d2 + x_Pho_Gol_d3
+   + x_Pho_Gol_d4 + x_Pho_Gol_d5 + x_Pho_Gol_d6 + x_Pho_Gol_d7
+   + x_Pho_Gol_d8 + x_Pho_Gol_d9 + x_Pho_Gol_d10 + x_Pho_Gol_d11
+   + x_Pho_Gol_d12 + x_Pho_Gol_d13 + x_Pho_Gol_d14 + x_Pho_Gol_d15 = 1
+ upos_Gol_2: 5 x_Atl_Gol_d3 + 5 x_Bos_Gol_d3 + 5 x_Bro_Gol_d3
+   + 6 x_Chi_Gol_d3 + 5 x_Cle_Gol_d3 + 6 x_Dal_Gol_d3 + 7 x_Den_Gol_d3
+   + 6 x_Hou_Gol_d3 + 8 x_Los_Gol_d3 + 5 x_Mia_Gol_d3 + 6 x_Mil_Gol_d3
+   + 5 x_New_Gol_d3 + 5 x_Phi_Gol_d3 + 7 x_Pho_Gol_d3 + 5 x_Tor_Gol_d3
+   + u_Gol_2 >= 8
+ uneg_Gol_3: 5 x_Atl_Gol_d3 + 5 x_Bos_Gol_d3 + 5 x_Bro_Gol_d3
+   + 6 x_Chi_Gol_d3 + 5 x_Cle_Gol_d3 + 6 x_Dal_Gol_d3 + 7 x_Den_Gol_d3
+   + 6 x_Hou_Gol_d3 + 8 x_Los_Gol_d3 + 5 x_Mia_Gol_d3 + 6 x_Mil_Gol_d3
+   + 5 x_New_Gol_d3 + 5 x_Phi_Gol_d3 + 7 x_Pho_Gol_d3 + 5 x_Tor_Gol_d3
+   + u_Gol_3 >= 8
+ upos_Gol_4: 5 x_Atl_Gol_d5 + 5 x_Bos_Gol_d5 + 5 x_Bro_Gol_d5
+   + 6 x_Chi_Gol_d5 + 5 x_Cle_Gol_d5 + 6 x_Dal_Gol_d5 + 7 x_Den_Gol_d5
+   + 6 x_Hou_Gol_d5 + 8 x_Los_Gol_d5 + 5 x_Mia_Gol_d5 + 6 x_Mil_Gol_d5
+   + 5 x_New_Gol_d5 + 5 x_Phi_Gol_d5 + 7 x_Pho_Gol_d5 + 5 x_Tor_Gol_d5
+   + u_Gol_4 >= 8
+ uneg_Gol_5: 5 x_Atl_Gol_d5 + 5 x_Bos_Gol_d5 + 5 x_Bro_Gol_d5
+   + 6 x_Chi_Gol_d5 + 5 x_Cle_Gol_d5 + 6 x_Dal_Gol_d5 + 7 x_Den_Gol_d5
+   + 6 x_Hou_Gol_d5 + 8 x_Los_Gol_d5 + 5 x_Mia_Gol_d5 + 6 x_Mil_Gol_d5
+   + 5 x_New_Gol_d5 + 5 x_Phi_Gol_d5 + 7 x_Pho_Gol_d5 + 5 x_Tor_Gol_d5
+   + u_Gol_5 >= 8
+ q3triple_Gol_2: u_Gol_2 + u_Gol_3 <= 3
+ q3triple_Gol_4: u_Gol_4 + u_Gol_5 <= 3
+Bounds
+ u_Gol_2 free
+ u_Gol_3 free
+ u_Gol_4 free
+ u_Gol_5 free
+Binaries
+ x_Atl_Gol_d3 x_Atl_Gol_d5 x_Bos_Gol_d3 x_Bos_Gol_d5 x_Bro_Gol_d3
+ x_Bro_Gol_d5 x_Chi_Gol_d3 x_Chi_Gol_d5 x_Cle_Gol_d3 x_Cle_Gol_d5
+ x_Dal_Gol_d3 x_Dal_Gol_d5 x_Den_Gol_d0 x_Den_Gol_d1 x_Den_Gol_d2
+ x_Den_Gol_d3 x_Den_Gol_d4 x_Den_Gol_d5 x_Den_Gol_d6 x_Den_Gol_d7
+ x_Den_Gol_d8 x_Den_Gol_d9 x_Den_Gol_d10 x_Den_Gol_d11 x_Den_Gol_d12
+ x_Den_Gol_d13 x_Den_Gol_d14 x_Den_Gol_d15 x_Hou_Gol_d3 x_Hou_Gol_d5
+ x_Los_Atl_d3 x_Los_Atl_d5 x_Los_Bos_d3 x_Los_Bos_d5 x_Los_Bro_d3
+ x_Los_Bro_d5 x_Los_Chi_d3 x_Los_Chi_d5 x_Los_Cle_d3 x_Los_Cle_d5
+ x_Los_Dal_d3 x_Los_Dal_d5 x_Los_Den_d3 x_Los_Den_d5 x_Los_Gol_d3
+ x_Los_Gol_d5 x_Los_Hou_d3 x_Los_Hou_d5 x_Los_Mia_d3 x_Los_Mia_d5
+ x_Los_Mil_d3 x_Los_Mil_d5 x_Los_New_d3 x_Los_New_d5 x_Los_Phi_d3
+ x_Los_Phi_d5 x_Los_Pho_d3 x_Los_Pho_d5 x_Los_Tor_d3 x_Los_Tor_d5
+ x_Mia_Gol_d3 x_Mia_Gol_d5 x_Mil_Gol_d3 x_Mil_Gol_d5 x_New_Gol_d3
+ x_New_Gol_d5 x_Phi_Gol_d3 x_Phi_Gol_d5 x_Pho_Gol_d0 x_Pho_Gol_d1
+ x_Pho_Gol_d2 x_Pho_Gol_d3 x_Pho_Gol_d4 x_Pho_Gol_d5 x_Pho_Gol_d6
+ x_Pho_Gol_d7 x_Pho_Gol_d8 x_Pho_Gol_d9 x_Pho_Gol_d10 x_Pho_Gol_d11
+ x_Pho_Gol_d12 x_Pho_Gol_d13 x_Pho_Gol_d14 x_Pho_Gol_d15 x_Tor_Gol_d3
+ x_Tor_Gol_d5
+End

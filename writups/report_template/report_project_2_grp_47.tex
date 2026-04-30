@@ -1,0 +1,757 @@
+\documentclass[10pt]{article}
+
+% --- Encoding and typography ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.12em}
+
+% --- Math, tables, figures ---
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs,makecell,multirow}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[compact]{titlesec}
+
+% --- Links and references ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black,
+  pdfauthor={Alexandre SEP\'ULVEDA de DIETRICH ; Felicia ; Yang FENG},
+  pdftitle={IEOR E4004 Project II: Scheduling the NBA}
+}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+% --- Header and footer ---
+\usepackage{fancyhdr}
+
+% --- Code listings ---
+\usepackage{listings}
+\usepackage{inconsolata}
+\usepackage{upquote}
+
+% --- Boxes ---
+\usepackage{mdframed}
+
+% ---------------------------
+% CONFIG MACROS
+% ---------------------------
+\newcommand{\coursecode}{IEOR E4004}
+\newcommand{\coursetitle}{Optimization Models and Methods}
+\newcommand{\assignmenttitle}{Project II: Scheduling the NBA}
+\newcommand{\term}{Spring~2026}
+\newcommand{\instructor}{Prof.\ Dr.\ Yaren Bilge Kaya}
+\newcommand{\studentname}{Alexandre SEP\'ULVEDA de DIETRICH}
+\newcommand{\teammembers}{Alexandre SEP\'ULVEDA de DIETRICH\\Felicia ZHU\\Yang FENG}
+\newcommand{\uni}{aes2399}
+\newcommand{\studentemail}{aes2399@columbia.edu}
+\newcommand{\dueday}{May 1, 2026}
+\newcommand{\logoimg}{ieor.png} % Optional: e.g. eda_baseline/ieor.png
+
+\newif\ifshowtoc
+\showtocfalse
+\newif\ifshowai
+\showaitrue
+
+% ---------------------------
+% Styles and utilities
+% ---------------------------
+\sisetup{
+  round-mode = places,
+  round-precision = 2,
+  detect-all
+}
+
+\graphicspath{
+  {./}
+  {../}
+  {figures/}
+  {figures/eda_baseline/}
+  {../figures/}
+  {../figures/eda_baseline/}
+}
+
+\definecolor{codebg}{HTML}{F8F8F8}
+\definecolor{codeframe}{HTML}{E1E4E8}
+\definecolor{codekw}{HTML}{005CC5}
+\definecolor{codestr}{HTML}{22863A}
+\definecolor{codecom}{HTML}{6A737D}
+\definecolor{codegray}{HTML}{6E6E6E}
+\lstdefinestyle{pycode}{
+  language=Python,
+  basicstyle=\linespread{0.98}\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecom},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  framerule=0.3pt,
+  backgroundcolor=\color{codebg},
+  showstringspaces=false,
+  upquote=true,
+  tabsize=2,
+  keepspaces=true,
+  columns=fullflexible,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{codegray}{$\hookrightarrow$}\space},
+  xleftmargin=1.6em,
+  framexleftmargin=1.6em,
+  aboveskip=0.8\baselineskip,
+  belowskip=0.8\baselineskip,
+}
+\lstset{style=pycode}
+\captionsetup{font=small,skip=4pt}
+\titlespacing*{\section}{0pt}{0.9ex plus 0.2ex}{0.45ex}
+\titlespacing*{\subsection}{0pt}{0.75ex plus 0.15ex}{0.35ex}
+\titlespacing*{\paragraph}{0pt}{0.55ex plus 0.1ex}{0.8em}
+
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\1}{\mathbb{I}}
+
+\newenvironment{problem}[2][]
+{\section{#2 \ifx\relax#1\relax\else\ (\textit{#1})\fi}}
+{\vspace{0.6em}}
+
+\newmdenv[
+  linewidth=0.5pt,
+  roundcorner=4pt,
+  backgroundcolor=black!2,
+  skipabove=\baselineskip,
+  skipbelow=\baselineskip,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  innerleftmargin=9pt,
+  innerrightmargin=9pt
+]{resultbox}
+
+\fancypagestyle{coverstyle}{%
+  \fancyhf{}
+  \lhead{Columbia University}
+  \chead{\coursecode}
+  \rhead{Group 47}
+  \cfoot{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursecode}
+\chead{\assignmenttitle}
+\rhead{Group 47}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\makeatletter
+\newcommand{\maybeincludegraphics}[2][]{%
+  \begingroup
+  \edef\@tempa{#2}%
+  \ifx\@tempa\@empty
+  \else
+    \IfFileExists{#2}{\includegraphics[#1]{#2}}{}
+  \fi
+  \endgroup
+}
+\makeatother
+
+\begin{document}
+
+\begin{titlepage}
+  \thispagestyle{coverstyle}
+  \centering
+  \vspace*{0.2cm}
+  \includegraphics[width=0.60\textwidth]{\logoimg}
+
+  \vspace{0.5cm}
+  {\Large \textsc{\coursecode{} --- \coursetitle{}} \par}
+  \vspace{0.2cm}
+  {\LARGE \textbf{\assignmenttitle} \par}
+  \vspace{0.3cm}
+  {\large \term \par}
+  \vspace{0.6cm}
+  \noindent\makebox[\linewidth]{\rule{\linewidth}{1.2pt}}
+
+  \vspace{0.9cm}
+  \begin{minipage}{0.48\textwidth}
+    \raggedright
+    \textit{Group 47 Members}\\
+    \teammembers\\[4pt]
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \raggedleft
+    \textit{Instructor}\\
+    \instructor\\[4pt]
+    \textit{Due}\\
+    \dueday
+  \end{minipage}
+
+  \vfill
+  {\large Department of Industrial Engineering and Operations Research\\Columbia University}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\ifshowtoc
+\tableofcontents
+\newpage
+\fi
+
+\ifshowai
+\section*{Academic Integrity \& AI Use}
+AI tools were used solely as a writing and formatting assistant. All insights, analyses, modeling choices, and code were produced and verified by the group. The AI contribution was limited to presentation tasks—\LaTeX{} polishing, standardizing tables/figures, and wording for clarity and consistency.
+The integer programming models, computational results, and final interpretation were produced by the team.
+\addcontentsline{toc}{section}{Academic Integrity \& AI Use}
+\fi
+
+\section{Introduction}
+The project starts from a fictitious preliminary NBA schedule for the
+2025/2026 season. The data contain \(128\) games, \(16\) teams, and \(16\)
+game dates. Each game record gives a date, home team, away team, and arena.
+The assignment asks four question-based tasks: compute schedule summaries,
+formulate all schedules that preserve those summaries, test an additional
+time-zone feasibility rule, and produce a meaningful schedule improvement.
+The report follows that same question order. For each question we state the
+context, give the formulation or computation, and report the computational
+result that answers the instruction.
+
+\section{Question 1: Schedule Summaries}
+\subsection{Methodology}
+Question 1 asks us to compute, for each team, all home dates, all away dates,
+the number of times it hosts every other team, and the number of times it
+visits every other team. Let \(T\) denote the set of teams and \(D\) the set
+of game dates. For each team \(i\in T\) and date \(d\in D\), define
+\[
+H_{id} =
+\begin{cases}
+1, & \text{if team } i \text{ has a home game on date } d,\\
+0, & \text{otherwise,}
+\end{cases}
+\]
+and
+\[
+A_{id} =
+\begin{cases}
+1, & \text{if team } i \text{ has an away game on date } d,\\
+0, & \text{otherwise.}
+\end{cases}
+\]
+For distinct teams \(i,j\in T\), let \(n^H_{ij}\) be the number of games in
+which team \(i\) hosts team \(j\), and let \(n^A_{ij}\) be the number of
+games in which team \(i\) plays away at team \(j\). These quantities are
+computed from the draft schedule and treated as fixed inputs in the integer
+programs. We also use \(g_i\) for the time zone of team \(i\)'s arena and
+\(c_{pq}\) for the great-circle distance between arenas \(p\) and \(q\),
+computed from approximate latitude-longitude coordinates with the haversine
+formula.
+
+\subsection{Result}
+The data contain \(128\) games across \(16\) teams and \(16\) dates. The full
+per-team home-date, away-date, home-matchup, and away-matchup summaries were
+computed from the preliminary schedule. A compact count check is shown in
+\cref{tab:q1-counts}; every team has \(16\) total games, and these summaries
+become the fixed schedule skeleton for the later IPs.
+
+\begin{table}[H]
+\centering
+\caption{Home and away game counts computed from the preliminary schedule.}
+\label{tab:q1-counts}
+\begin{tabular}{lrr@{\qquad}lrr}
+\toprule
+Team & Home & Away & Team & Home & Away \\
+\midrule
+Atlanta Hawks & 10 & 6 & Boston Celtics & 6 & 10 \\
+Brooklyn Nets & 7 & 9 & Chicago Bulls & 9 & 7 \\
+Cleveland Cavaliers & 10 & 6 & Dallas Mavericks & 9 & 7 \\
+Denver Nuggets & 8 & 8 & Golden State Warriors & 7 & 9 \\
+Houston Rockets & 9 & 7 & Los Angeles Lakers & 7 & 9 \\
+Miami Heat & 8 & 8 & Milwaukee Bucks & 9 & 7 \\
+New York Knicks & 6 & 10 & Philadelphia 76ers & 7 & 9 \\
+Phoenix Suns & 8 & 8 & Toronto Raptors & 8 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{eda_home_away_counts.pdf}
+  \caption{Home and away games by team.}
+\end{subfigure}
+
+\vspace{0.1em}
+\begin{subfigure}[t]{0.9\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{eda_distance_distribution.pdf}
+  \caption{Inter-arena distance distribution.}
+\end{subfigure}
+\caption{Exploratory diagnostics from the preliminary schedule.}
+\label{fig:eda-diagnostics}
+\end{figure}
+
+Exploratory analysis gives two useful checks before optimization.
+First, the home/away split is uneven but not extreme: home games range from
+\(6\) to \(10\) per team, with mean \(8.0\) and standard deviation \(1.22\).
+Second, the inter-arena distances are highly dispersed. Across the
+\(120\) unordered arena pairs, the mean distance is
+\(\SI{1893.5}{\kilo\meter}\), the median is
+\(\SI{1753.2}{\kilo\meter}\), and the interquartile range is
+\(\SI{1071.3}{\kilo\meter}\) to \(\SI{2627.8}{\kilo\meter}\). The nearest
+pair is Brooklyn--New York at \(\SI{7.7}{\kilo\meter}\), while the farthest
+is Boston--Golden State at \(\SI{4331.0}{\kilo\meter}\). This explains why a
+travel objective can have a material effect even though the home/away and
+matchup skeleton is fixed.
+
+\section{Question 2: Feasible Schedules}
+\subsection{Methodology}
+The purpose of Question 2 is to describe all schedules that preserve the same
+home dates, away dates, and home-away matchup counts as the draft schedule.
+There is no objective function: any feasible assignment is an acceptable
+answer for this question.
+For \(i,j\in T\), \(i\neq j\), and \(d\in D\), define
+\[
+x_{ijd} =
+\begin{cases}
+1, & \text{if team } i \text{ hosts team } j \text{ on date } d,\\
+0, & \text{otherwise.}
+\end{cases}
+\]
+The feasible-schedule model has no objective function. Its constraints are
+\begin{align}
+\sum_{\substack{j\in T\\ j\neq i}} x_{ijd} &= H_{id}
+&& \forall i\in T,\ d\in D, \label{eq:q2-home-dates}\\
+\sum_{\substack{j\in T\\ j\neq i}} x_{jid} &= A_{id}
+&& \forall i\in T,\ d\in D, \label{eq:q2-away-dates}\\
+\sum_{d\in D} x_{ijd} &= n^H_{ij}
+&& \forall i,j\in T,\ i\neq j, \label{eq:q2-home-counts}\\
+\sum_{d\in D} x_{jid} &= n^A_{ij}
+&& \forall i,j\in T,\ i\neq j, \label{eq:q2-away-counts}\\
+x_{ijd} &\in \{0,1\}
+&& \forall i,j\in T,\ i\neq j,\ d\in D. \label{eq:q2-binary}
+\end{align}
+Constraints \eqref{eq:q2-home-dates} and \eqref{eq:q2-away-dates} preserve
+the dates on which each team plays home or away. Constraints
+\eqref{eq:q2-home-counts} and \eqref{eq:q2-away-counts} preserve the number
+of home and away games for each ordered pair of teams. Since this model has
+no objective, any feasible solution is an acceptable schedule for Question 2.
+
+\subsection{Result}
+The Q2 IP solved to feasibility. The resulting schedule has \(128\) games and
+passed the verification checks for all home dates, away dates, and
+ordered matchup counts. Therefore the Q2 formulation admits schedules that
+preserve all required date and matchup summaries.
+
+\begin{table}[H]
+\centering
+\caption{Verification of the Q2 feasible schedule.}
+\label{tab:q2-verification}
+\begin{tabular}{lr}
+\toprule
+Check & Result \\
+\midrule
+Maximum home-date discrepancy & 0 \\
+Maximum away-date discrepancy & 0 \\
+Maximum ordered matchup-count discrepancy & 0 \\
+Total games & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Question 3: Time-Zone Feasibility}
+\subsection{Methodology}
+Question 3 keeps the Question 2 schedule structure and adds the rule that no
+team may have three consecutive games for which the two consecutive time-zone
+changes sum to \(4\) or more. The question asks us either to compute such a
+schedule or conclude that no such schedule exists.
+
+For each team \(i\in T\), let \(G_i=\{1,\ldots,m_i\}\) be the ordered set of
+its games, and let \(d_{ik}\in D\) be the date of its \(k\)-th game. Let
+\(g_i\) denote the numerical time zone of team \(i\)'s home arena, for
+example Eastern \(=0\), Central \(=1\), Mountain \(=2\), and Pacific \(=3\).
+Let \(\tau_{ik}\) be the time zone of the arena where team \(i\) plays game
+\(k\). Since Question 2 fixes whether team \(i\) is home or away on
+\(d_{ik}\),
+\begin{equation}
+\tau_{ik}
+= H_{i d_{ik}} g_i
++ A_{i d_{ik}}
+\sum_{\substack{j\in T\\ j\neq i}} g_j x_{j i d_{ik}}
+\qquad \forall i\in T,\ k\in G_i.
+\label{eq:q3-time-zone}
+\end{equation}
+Introduce \(u_{ik}\) for the absolute time-zone change between games \(k\)
+and \(k+1\):
+\begin{align}
+u_{ik} &\ge \tau_{i,k+1}-\tau_{ik}
+&& \forall i\in T,\ k=1,\ldots,m_i-1, \label{eq:q3-abs-positive}\\
+u_{ik} &\ge \tau_{ik}-\tau_{i,k+1}
+&& \forall i\in T,\ k=1,\ldots,m_i-1, \label{eq:q3-abs-negative}\\
+u_{ik} &\ge 0
+&& \forall i\in T,\ k=1,\ldots,m_i-1. \label{eq:q3-nonnegative}
+\end{align}
+The additional Question 3 feasibility constraint is
+\begin{equation}
+u_{ik}+u_{i,k+1}\le 3
+\qquad \forall i\in T,\ k=1,\ldots,m_i-2.
+\label{eq:q3-triples}
+\end{equation}
+Thus, the Question 3 model is the Question 2 feasibility model plus
+\eqref{eq:q3-time-zone}--\eqref{eq:q3-triples}.
+
+\subsection{Result}
+The strict Q3 model is infeasible. The IIS certificate contains \(12\)
+constraints: two away-date constraints, two home-date constraints, one
+\(n^H\) matchup constraint, one \(n^A\) matchup constraint, two
+\texttt{upos} constraints, two \texttt{uneg} constraints, and two
+\texttt{q3triple} constraints. The IIS points to a concrete Golden State
+conflict: Golden State has away games on November 7 and November 13 bracketed
+by home games in the Pacific time zone, so the middle away-game host must be
+close enough in time zone that the outbound and return jumps sum to at most
+\(3\).
+
+\begin{table}[H]
+\centering
+\caption{Golden State candidate-host diagnostic for the Q3 conflict.}
+\label{tab:q3-gsw}
+\begin{tabular}{llrr}
+\toprule
+Away date & Candidate safe host & Host home? & Required host count \\
+\midrule
+Nov. 7, 2025 & Denver Nuggets & Yes & 0 \\
+Nov. 7, 2025 & Los Angeles Lakers & No & 1 \\
+Nov. 7, 2025 & Phoenix Suns & No & 1 \\
+Nov. 13, 2025 & Denver Nuggets & No & 0 \\
+Nov. 13, 2025 & Los Angeles Lakers & No & 1 \\
+Nov. 13, 2025 & Phoenix Suns & Yes & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No usable safe host exists for Golden State on November 7: Denver is home but
+the fixed matchup count says Denver never hosts Golden State, while the Lakers
+and Suns are not home that date. Therefore the strict Q3 answer is that no
+schedule exists under the Q2 skeleton.
+
+For diagnostic comparison, we also solve a soft relaxation with slack
+variables \(s_{ik}\ge 0\):
+\begin{equation}
+u_{ik}+u_{i,k+1}-s_{ik}\le 3,
+\qquad \min \sum_{i\in T}\sum_{k=1}^{m_i-2} s_{ik}.
+\label{eq:q3-soft}
+\end{equation}
+The minimum total slack is \(27.0\) hours. The original preliminary schedule
+has \(22\) violating triples; the minimum-slack relaxed schedule has \(19\).
+This relaxed schedule is useful diagnostically, but it is not a strict
+Q3-feasible schedule.
+
+\section{Question 4: Schedule Improvement}
+\subsection{Methodology}
+Question 4 asks for an improvement to the current schedule. One clean way to
+define improvement is to minimize the maximum total travel distance assigned
+to any team, while keeping the Q2 feasibility rules. This metric is meaningful
+because it controls the worst travel burden. We also report total league
+travel, average team travel, standard deviation across teams, the number of
+teams helped or hurt, and the number of original games preserved. These
+additional metrics show whether the improvement creates undesirable side
+effects.
+
+Let \(c_{pq}\) be the travel distance from arena \(p\) to arena \(q\), where
+arenas are indexed by their teams.
+
+For each team \(i\), game position \(k\in G_i\), and arena \(p\in T\), define
+\[
+y_{ikp} =
+\begin{cases}
+1, & \text{if team } i \text{ plays its } k\text{-th game in arena } p,\\
+0, & \text{otherwise,}
+\end{cases}
+\qquad y_{ikp}\in\{0,1\}.
+\]
+The location variables are linked to the schedule variables by
+\begin{align}
+y_{ik i} &= H_{i d_{ik}}
+&& \forall i\in T,\ k\in G_i, \label{eq:q4-home-arena}\\
+y_{ikp} &= x_{p i d_{ik}}
+&& \forall i,p\in T,\ p\neq i,\ k\in G_i, \label{eq:q4-away-arena}\\
+\sum_{p\in T} y_{ikp} &= 1
+&& \forall i\in T,\ k\in G_i. \label{eq:q4-one-arena}
+\end{align}
+
+To capture travel between consecutive games, define
+\[
+z_{ikpq} =
+\begin{cases}
+1, & \text{if team } i \text{ plays game } k \text{ in arena } p
+     \text{ and game } k+1 \text{ in arena } q,\\
+0, & \text{otherwise,}
+\end{cases}
+\qquad z_{ikpq}\in\{0,1\}.
+\]
+For all \(i\in T\), \(k=1,\ldots,m_i-1\), and \(p,q\in T\), impose
+\begin{align}
+z_{ikpq} &\le y_{ikp}, \label{eq:q4-link-one}\\
+z_{ikpq} &\le y_{i,k+1,q}, \label{eq:q4-link-two}\\
+z_{ikpq} &\ge y_{ikp}+y_{i,k+1,q}-1. \label{eq:q4-link-three}
+\end{align}
+The distance traveled between consecutive games is
+\begin{equation}
+\ell_{ik}=\sum_{p\in T}\sum_{q\in T} c_{pq} z_{ikpq},
+\qquad \forall i\in T,\ k=1,\ldots,m_i-1,
+\label{eq:q4-leg-distance}
+\end{equation}
+and the total travel distance for team \(i\) is
+\begin{equation}
+L_i=\sum_{p\in T} c_{ip}y_{i1p}
+    +\sum_{k=1}^{m_i-1}\ell_{ik}
+    +\sum_{p\in T} c_{pi}y_{im_ip}
+\qquad \forall i\in T.
+\label{eq:q4-total-distance}
+\end{equation}
+With \(M\) representing the maximum team travel, add
+\begin{equation}
+L_i\le M \qquad \forall i\in T,
+\label{eq:q4-max-bound}
+\end{equation}
+and solve
+\begin{equation}
+\min M.
+\label{eq:q4-objective}
+\end{equation}
+
+We also solve a disruption-aware variant.
+Minimizing \(M\) gives a fairness-oriented travel objective, but it can change
+many games. As a second improvement idea, let \(\bar M\) be the max-travel
+target found by the primary Question 4 solve. We then maximize the number of
+original games preserved:
+\begin{equation}
+\max \sum_{(h,a,d)\in S_0} x_{had}
+\qquad \text{s.t.}\qquad M\le \bar M + 1,
+\label{eq:q4-preserve}
+\end{equation}
+where \(S_0\) is the set of original \((\text{home},\text{away},\text{date})\)
+games. This metric is meaningful because schedule makers often care not only
+about distance, but also about how much of an already negotiated draft
+schedule can remain unchanged.
+
+\subsection{Result}
+The primary min-max travel model reduced maximum team travel from
+\(\SI{37161.2}{\kilo\meter}\) in the preliminary schedule to
+\(\SI{34768.9}{\kilo\meter}\), an improvement of
+\(\SI{2392.3}{\kilo\meter}\) or \(6.44\%\). The Gurobi solve used a \(5\%\)
+MIP gap tolerance and ended with a \(4.91\%\) gap. The disruption-aware
+variant was constrained by that travel target, but it incidentally found a
+schedule with lower realized max travel, \(\SI{34093.3}{\kilo\meter}\), while
+increasing preserved original games from \(70\) to \(75\) out of \(128\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{q4_original_vs_updated_comparison.pdf}
+\caption{Comparison of the preliminary schedule and recommended updated schedule.}
+\label{fig:q4-original-updated}
+\end{figure}
+
+\cref{fig:q4-original-updated} shows the effect of the recommended updated
+schedule relative to the preliminary schedule. The largest travel burden is
+reduced, and the changed games are spread across the calendar rather than
+concentrated on one date. The total league travel increases from
+\(\SI{361218.6}{\kilo\meter}\) to \(\SI{364324.2}{\kilo\meter}\), but the
+standard deviation of team travel falls from \(\SI{7063.7}{\kilo\meter}\) to
+\(\SI{6182.6}{\kilo\meter}\). Six teams travel less, six teams travel more,
+and the worst individual increase is \(\SI{6536.1}{\kilo\meter}\).
+
+\paragraph{Sensitivity analysis.}
+We also vary the maximum-travel target in the disruption-aware model. This
+measures how many original games can be retained if we allow a larger
+worst-team travel budget. The relationship is stepwise: small relaxations do
+not change the best preserved-game count, but larger targets recover many
+more original games.
+
+\begin{figure}[H]
+\centering
+
+\begin{subfigure}[c]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{q4_sensitivity_tradeoff.png}
+  \caption{Preserved-game curve.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[c]{0.48\textwidth}
+  \centering
+  \scriptsize
+  \begin{tabular}{rrr}
+    \toprule
+    Target & Achieved & Preserved \\
+    \midrule
+    34093.3 & 34093.3 & 75 / 128 \quad (58.6\%) \\
+    34775.2 & 34770.2 & 77 / 128 \quad (60.2\%) \\
+    35457.1 & 35419.5 & 80 / 128 \quad (62.5\%) \\
+    36479.9 & 36167.7 & 82 / 128 \quad (64.1\%) \\
+    36820.8 & 36534.7 & 96 / 128 \quad (75.0\%) \\
+    37161.7 & 37161.2 & 128 / 128 \quad (100.0\%) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Selected target values.}
+\end{subfigure}
+
+\caption{Sensitivity of preserved games to the max-travel target.}
+\label{fig:q4-sensitivity}
+\end{figure}
+
+This sensitivity analysis gives a practical decision curve. If the scheduler
+insists on the strongest max-travel level found in the disruption-aware run,
+\(58.6\%\) of the original games can be preserved. If the scheduler accepts a
+max travel of \(\SI{36534.7}{\kilo\meter}\), which is still below the
+preliminary \(\SI{37161.2}{\kilo\meter}\) maximum, the model preserves
+\(75.0\%\) of the original games. At a target just above the original travel
+maximum, all original games are available again by definition.
+
+\section{Conclusions}
+This report answers all four project instructions. Q1 computes the required
+per-team summaries. Q2 constructs and solves the feasibility IP preserving
+those summaries. Q3 has no strict feasible schedule under the fixed Q2
+skeleton; the IIS and Golden State diagnostic identify the cause. Q4 produces
+two improved schedules. The disruption-aware Q4 schedule is the preferred
+practical recommendation because it preserves more original games while still
+reducing maximum team travel by \(8.26\%\) relative to the preliminary
+schedule. The sensitivity analysis adds a second useful recommendation: if
+schedule stability matters more, allowing max travel up to
+\(\SI{36534.7}{\kilo\meter}\) preserves \(75.0\%\) of the original games while
+remaining below the preliminary max-travel value.
+
+\appendix
+\section{Code Excerpts}
+The excerpts below are separated by question and include only the code needed
+to reproduce the quantities and optimization logic discussed in the report.
+\lstset{style=pycode,basicstyle=\linespread{0.84}\ttfamily,numbers=none}
+
+\begin{lstlisting}[caption={Question-separated essential implementation excerpts.}]
+# Q1: schedule summaries and EDA inputs
+games['Date'] = pd.to_datetime(games['Date'])
+teams = sorted(set(games.Home).union(games.Away))
+dates = sorted(games.Date.unique())
+
+home_dates = {t: sorted(games.loc[games.Home == t, 'Date'].unique()) for t in teams}
+away_dates = {t: sorted(games.loc[games.Away == t, 'Date'].unique()) for t in teams}
+H = {(t, d): int(d in home_dates[t]) for t in teams for d in dates}
+A = {(t, d): int(d in away_dates[t]) for t in teams for d in dates}
+nH = {(i, j): int(((games.Home == i) & (games.Away == j)).sum())
+      for i in teams for j in teams if i != j}
+
+count_df = pd.DataFrame({
+    'Team': teams,
+    'Home': [sum(H[t, d] for d in dates) for t in teams],
+    'Away': [sum(A[t, d] for d in dates) for t in teams],
+})
+save_figure(fig_home_away, 'eda_home_away_counts')
+save_figure(fig_distances, 'eda_distance_distribution')
+
+# Q2: feasibility model preserving home dates, away dates, and matchup counts
+def build_base_model(name):
+    m = gp.Model(name)
+    x = {(i, j, d): m.addVar(vtype=GRB.BINARY, name=f'x[{i},{j},{d}]')
+         for i in teams for j in teams if i != j for d in dates}
+    m.addConstrs(gp.quicksum(x[i,j,d] for j in teams if j != i) == H[i,d]
+                 for i in teams for d in dates)
+    m.addConstrs(gp.quicksum(x[j,i,d] for j in teams if j != i) == A[i,d]
+                 for i in teams for d in dates)
+    m.addConstrs(gp.quicksum(x[i,j,d] for d in dates) == nH[i,j]
+                 for i in teams for j in teams if i != j)
+    return m, x
+
+m2, x2 = build_base_model('Q2_feasible')
+m2.optimize()
+write_schedule(x2, 'schedule_Q2_feasible.csv')
+
+# Q3: strict time-zone rule, IIS, and soft relaxation for infeasibility diagnosis
+m3, x3 = build_base_model('Q3_timezone_strict')
+tau = {}
+for i in teams:
+    active = [d for d in dates if H[i,d] + A[i,d] == 1]
+    for k, d in enumerate(active):
+        tau[i,k] = arena_tz[i] * H[i,d] + gp.quicksum(arena_tz[j] * x3[j,i,d]
+                                                      for j in teams if j != i)
+    for k in range(len(active) - 2):
+        m3.addConstr(absdiff(m3, tau[i,k+1], tau[i,k]) +
+                     absdiff(m3, tau[i,k+2], tau[i,k+1]) <= 3,
+                     name=f'tz_jump[{i},{k}]')
+m3.optimize()
+if m3.Status == GRB.INFEASIBLE:
+    m3.computeIIS()
+    m3.write('Q3_infeasibility.ilp')
+
+m3r, x3r = build_base_model('Q3_timezone_relaxed')
+slack = {}
+for i in teams:
+    active = [d for d in dates if H[i,d] + A[i,d] == 1]
+    for k in range(len(active) - 2):
+        u1 = abs_tz_jump_expr(m3r, x3r, i, active[k], active[k+1])
+        u2 = abs_tz_jump_expr(m3r, x3r, i, active[k+1], active[k+2])
+        slack[i,k] = m3r.addVar(lb=0, name=f'slack[{i},{k}]')
+        m3r.addConstr(u1 + u2 <= 3 + slack[i,k])
+m3r.setObjective(gp.quicksum(slack.values()), GRB.MINIMIZE)
+m3r.optimize()
+
+# Q4: min-max travel, disruption-aware preservation, and sensitivity analysis
+def team_travel_expr(x, i):
+    active = [d for d in dates if H[i,d] + A[i,d] == 1]
+    stops = [location_expr(x, i, d) for d in active]
+    return gp.quicksum(distance_expr(stops[k], stops[k+1])
+                       for k in range(len(stops) - 1))
+
+m4, x4 = build_base_model('Q4_minmax_travel')
+Tmax = m4.addVar(lb=0, name='max_team_travel')
+m4.addConstrs(team_travel_expr(x4, i) <= Tmax for i in teams)
+m4.setObjective(Tmax, GRB.MINIMIZE)
+m4.optimize()
+write_schedule(x4, 'schedule_Q4_minmax_travel.csv')
+
+def preserved_games_expr(x):
+    return gp.quicksum(x[r.Home, r.Away, r.Date] for r in games.itertuples())
+
+for target in travel_targets:
+    m, x = build_base_model(f'Q4_preserve_{round(target)}')
+    M = m.addVar(lb=0)
+    m.addConstrs(team_travel_expr(x, i) <= M for i in teams)
+    m.addConstr(M <= target)
+    m.setObjective(preserved_games_expr(x), GRB.MAXIMIZE)
+    m.optimize()
+    sensitivity_rows.append((target, M.X, preserved_games_expr(x).getValue()))
+
+pd.DataFrame(sensitivity_rows).to_csv('q4_sensitivity_results.csv', index=False)
+save_figure(fig_compare, 'q4_original_vs_updated_comparison')
+save_figure(fig_sensitivity, 'q4_sensitivity_tradeoff')
+\end{lstlisting}
+
+\begin{thebibliography}{9}
+\bibitem{project-description}
+IEOR E4004 Course Project II, ``Project II: Scheduling the NBA,'' Spring
+2026 assignment description.
+
+\bibitem{project-factsheet}
+IEOR E4004 Course Project II Fact Sheet, Spring 2026.
+
+\bibitem{gurobi}
+Gurobi Optimization, LLC, \emph{Gurobi Optimizer Reference Manual}.
+\end{thebibliography}
+
+\end{document}
